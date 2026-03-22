@@ -5,6 +5,9 @@ import { Button, Title1, Text, makeStyles, tokens } from '@fluentui/react-compon
 // Import the components we registered
 import './builder-registry';
 
+// Import the Fluent Design System (registers design tokens with Builder.io)
+import './fluent-design-system';
+
 // TODO: Replace with your actual Builder.io Public API Key
 const BUILDER_PUBLIC_API_KEY = 'YOUR_API_KEY_HERE';
 builder.init(BUILDER_PUBLIC_API_KEY);
