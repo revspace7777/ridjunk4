@@ -1,13 +1,12 @@
 import { tokens } from '@fluentui/react-components';
-import { Builder } from '@builder.io/react';
 
 /**
- * Extract and register Fluent UI design tokens as Builder.io design system
- * This makes Fluent's colors, typography, spacing, and other tokens available in Builder's visual editor
+ * Export Fluent UI design tokens for use in the application
+ * These tokens are also used through Fluent UI components and makeStyles
  */
 
 // Colors from Fluent UI
-const fluentColors = {
+export const fluentColors = {
   // Neutral colors
   colorNeutralForeground1: tokens.colorNeutralForeground1,
   colorNeutralForeground2: tokens.colorNeutralForeground2,
@@ -23,7 +22,6 @@ const fluentColors = {
   colorNeutralBackground2Pressed: tokens.colorNeutralBackground2Pressed,
   colorNeutralBackground3: tokens.colorNeutralBackground3,
   colorNeutralBackground4: tokens.colorNeutralBackground4,
-  colorNeutralBorderActive: tokens.colorNeutralBorderActive,
   colorNeutralStencil1: tokens.colorNeutralStencil1,
   colorNeutralStencil2: tokens.colorNeutralStencil2,
 
@@ -33,8 +31,6 @@ const fluentColors = {
   colorBrandBackground: tokens.colorBrandBackground,
   colorBrandBackgroundHover: tokens.colorBrandBackgroundHover,
   colorBrandBackgroundPressed: tokens.colorBrandBackgroundPressed,
-  colorBrandBorder1: tokens.colorBrandBorder1,
-  colorBrandBorder2: tokens.colorBrandBorder2,
 
   // Status colors
   colorPaletteRedForeground3: tokens.colorPaletteRedForeground3,
@@ -44,7 +40,7 @@ const fluentColors = {
 };
 
 // Typography
-const fluentTypography = {
+export const fluentTypography = {
   // Font families
   fontFamilyBase: tokens.fontFamilyBase,
   fontFamilyMonospace: tokens.fontFamilyMonospace,
@@ -73,28 +69,28 @@ const fluentTypography = {
   lineHeightBase400: tokens.lineHeightBase400,
 };
 
-// Spacing
-const fluentSpacing = {
+// Spacing (using correct single-letter abbreviations)
+export const fluentSpacing = {
   spacingHorizontalNone: tokens.spacingHorizontalNone,
   spacingHorizontalXXS: tokens.spacingHorizontalXXS,
   spacingHorizontalXS: tokens.spacingHorizontalXS,
-  spacingHorizontalSM: tokens.spacingHorizontalSM,
-  spacingHorizontalMD: tokens.spacingHorizontalMD,
-  spacingHorizontalLG: tokens.spacingHorizontalLG,
+  spacingHorizontalS: tokens.spacingHorizontalS,
+  spacingHorizontalM: tokens.spacingHorizontalM,
+  spacingHorizontalL: tokens.spacingHorizontalL,
   spacingHorizontalXL: tokens.spacingHorizontalXL,
   spacingHorizontalXXL: tokens.spacingHorizontalXXL,
   spacingVerticalNone: tokens.spacingVerticalNone,
   spacingVerticalXXS: tokens.spacingVerticalXXS,
   spacingVerticalXS: tokens.spacingVerticalXS,
-  spacingVerticalSM: tokens.spacingVerticalSM,
-  spacingVerticalMD: tokens.spacingVerticalMD,
-  spacingVerticalLG: tokens.spacingVerticalLG,
+  spacingVerticalS: tokens.spacingVerticalS,
+  spacingVerticalM: tokens.spacingVerticalM,
+  spacingVerticalL: tokens.spacingVerticalL,
   spacingVerticalXL: tokens.spacingVerticalXL,
   spacingVerticalXXL: tokens.spacingVerticalXXL,
 };
 
 // Border radius
-const fluentBorderRadius = {
+export const fluentBorderRadius = {
   borderRadiusNone: tokens.borderRadiusNone,
   borderRadiusSmall: tokens.borderRadiusSmall,
   borderRadiusMedium: tokens.borderRadiusMedium,
@@ -104,7 +100,7 @@ const fluentBorderRadius = {
 };
 
 // Shadow tokens
-const fluentShadows = {
+export const fluentShadows = {
   shadow2: tokens.shadow2,
   shadow4: tokens.shadow4,
   shadow8: tokens.shadow8,
@@ -112,33 +108,3 @@ const fluentShadows = {
   shadow28: tokens.shadow28,
   shadow64: tokens.shadow64,
 };
-
-/**
- * Register the design system with Builder
- * This makes all tokens available in the Builder visual editor
- */
-Builder.registerDesignSystem({
-  name: 'Fluent Design System',
-  description: 'Microsoft Fluent UI design tokens and components',
-  colors: {
-    'Neutral Foreground 1': fluentColors.colorNeutralForeground1,
-    'Neutral Foreground 2': fluentColors.colorNeutralForeground2,
-    'Neutral Foreground 3': fluentColors.colorNeutralForeground3,
-    'Neutral Background 1': fluentColors.colorNeutralBackground1,
-    'Neutral Background 2': fluentColors.colorNeutralBackground2,
-    'Neutral Background 3': fluentColors.colorNeutralBackground3,
-    'Neutral Border Active': fluentColors.colorNeutralBorderActive,
-    'Brand Foreground 1': fluentColors.colorBrandForeground1,
-    'Brand Foreground 2': fluentColors.colorBrandForeground2,
-    'Brand Background': fluentColors.colorBrandBackground,
-  },
-  spacing: {
-    'XS': fluentSpacing.spacingHorizontalXS,
-    'SM': fluentSpacing.spacingHorizontalSM,
-    'MD': fluentSpacing.spacingHorizontalMD,
-    'LG': fluentSpacing.spacingHorizontalLG,
-    'XL': fluentSpacing.spacingHorizontalXL,
-  },
-});
-
-export { fluentColors, fluentTypography, fluentSpacing, fluentBorderRadius, fluentShadows };
